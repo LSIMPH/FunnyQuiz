@@ -889,30 +889,39 @@ body {
 #screen-1.active {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  justify-content: space-between;
+  min-height: var(--avail-screen-h, calc(100vh - 65px));
+  max-width: 1720px;
+  margin: 0 auto;
+  padding: clamp(4px, 0.8vh, 10px) 0 clamp(6px, 1vh, 14px);
+  gap: clamp(6px, 1vh, 14px);
   box-sizing: border-box;
 }
 
 .kingdoms-grid {
+  flex: 1;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: clamp(8px, 1.2vw, 14px);
-  max-width: 1680px;
+  gap: clamp(10px, 1.2vw, 16px);
+  max-width: 1720px;
   margin: 0 auto;
   width: 100%;
+  align-items: stretch;
 }
 
 .kingdom-card {
   position: relative;
   border-radius: 14px;
   background: radial-gradient(circle at 50% 10%, rgba(20, 26, 40, 0.95) 0%, rgba(7, 9, 15, 0.98) 100%);
-  padding: 10px 11px 10px;
+  padding: clamp(10px, 1.4vh, 16px) clamp(10px, 1vw, 15px);
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  justify-content: space-between;
+  gap: clamp(4px, 0.8vh, 8px);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.85);
   box-sizing: border-box;
+  height: 100%;
 }
 
 .kingdom-card:hover {
@@ -1069,14 +1078,14 @@ body {
   display: flex;
   justify-content: center;
   align-items: center;
-  margin: 2px 0 5px;
-  min-height: 48px;
+  margin: clamp(2px, 0.6vh, 8px) 0;
+  min-height: clamp(52px, 7.5vh, 85px);
   flex-shrink: 0;
 }
 
 .kingdom-crest-3d {
-  width: clamp(40px, 5.2vh, 52px);
-  height: clamp(40px, 5.2vh, 52px);
+  width: clamp(48px, 6.8vh, 72px);
+  height: clamp(48px, 6.8vh, 72px);
   object-fit: contain;
   transition: transform 0.2s ease;
 }
@@ -1106,10 +1115,10 @@ body {
 .king-display-box {
   background: linear-gradient(180deg, rgba(22, 28, 40, 0.75) 0%, rgba(10, 14, 20, 0.85) 100%);
   border: 1.5px dashed rgba(255, 215, 0, 0.4);
-  border-radius: 7px;
-  padding: 4px 6px;
+  border-radius: 8px;
+  padding: clamp(5px, 0.9vh, 9px) 8px;
   text-align: center;
-  margin-bottom: 5px;
+  margin-bottom: clamp(3px, 0.6vh, 6px);
   flex-shrink: 0;
 }
 
@@ -1121,33 +1130,33 @@ body {
 
 .king-name-title {
   font-family: var(--font-fantasy);
-  font-size: 1.02rem;
+  font-size: clamp(1.02rem, 1.15vw, 1.18rem);
   font-weight: 900;
   color: #ffe082;
-  margin-bottom: 1px;
+  margin-bottom: 2px;
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 .king-name-title.unselected {
   color: #94a3b8;
-  font-size: 0.92rem;
+  font-size: 0.95rem;
   font-weight: 700;
 }
 
 .king-subtitle {
-  font-size: 0.65rem;
+  font-size: clamp(0.66rem, 0.75vw, 0.74rem);
   color: #cbd5e1;
   font-weight: 600;
   letter-spacing: 0.3px;
 }
 
 .pillars-sub-header {
-  font-size: 0.62rem;
+  font-size: clamp(0.62rem, 0.72vw, 0.7rem);
   font-weight: 800;
   color: #ffab91;
   text-align: center;
-  margin-bottom: 3px;
+  margin-bottom: clamp(2px, 0.4vh, 4px);
   letter-spacing: 0.6px;
   text-transform: uppercase;
   flex-shrink: 0;
@@ -1157,8 +1166,8 @@ body {
 .pillars-container {
   display: grid;
   grid-template-columns: repeat(5, 1fr);
-  gap: 3px;
-  margin-bottom: 5px;
+  gap: clamp(3px, 0.4vw, 5px);
+  margin-bottom: clamp(3px, 0.6vh, 6px);
   flex-shrink: 0;
 }
 
@@ -1166,10 +1175,10 @@ body {
   position: relative;
   background: rgba(14, 18, 28, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 5px;
-  padding: 3px 1px 2px;
+  border-radius: 6px;
+  padding: clamp(3px, 0.5vh, 6px) 2px;
   text-align: center;
-  min-height: 38px;
+  min-height: clamp(40px, 5.2vh, 50px);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -1177,15 +1186,15 @@ body {
 }
 
 .pillar-game-svg, .pillar-pixel-img {
-  width: 18px;
-  height: 18px;
+  width: clamp(18px, 2.4vh, 24px);
+  height: clamp(18px, 2.4vh, 24px);
   object-fit: contain;
-  margin-bottom: 1px;
+  margin-bottom: 2px;
   display: block;
 }
 
 .pillar-label {
-  font-size: 0.62rem;
+  font-size: clamp(0.64rem, 0.7vw, 0.72rem);
   font-weight: 700;
   color: #e2e8f0;
   line-height: 1.1;
@@ -1220,10 +1229,10 @@ body {
 }
 
 .roster-sub-header {
-  font-size: 0.62rem;
+  font-size: clamp(0.62rem, 0.72vw, 0.7rem);
   font-weight: 800;
   color: #94a3b8;
-  margin-bottom: 3px;
+  margin-bottom: clamp(2px, 0.4vh, 4px);
   letter-spacing: 0.5px;
   text-transform: uppercase;
   flex-shrink: 0;
@@ -1233,16 +1242,17 @@ body {
 .roster-chips-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 3px;
-  flex-shrink: 0;
+  gap: clamp(3px, 0.5vh, 6px);
+  flex: 1;
+  align-content: stretch;
 }
 
 .member-chip {
   background: rgba(14, 19, 30, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.1);
-  border-radius: 4px;
-  padding: 3px 6px;
-  font-size: 0.76rem;
+  border-radius: 5px;
+  padding: clamp(4px, 0.65vh, 7px) clamp(6px, 0.6vw, 10px);
+  font-size: clamp(0.78rem, 0.85vw, 0.88rem);
   font-weight: 700;
   color: #f1f5f9;
   display: flex;
@@ -1272,34 +1282,33 @@ body {
 
 /* NÚT BẮT ĐẦU VÒNG 1 DẠNG VIÊN THUỐC VÀNG KIM CỰC ĐẸP (THEO ẢNH 3) */
 .start-round-btn {
-  padding: 8px 32px;
+  padding: clamp(10px, 1.4vh, 15px) clamp(28px, 2.8vw, 46px);
   font-family: var(--font-fantasy);
-  font-size: 0.98rem;
+  font-size: clamp(1.02rem, 1.15vw, 1.18rem);
   font-weight: 900;
   border-radius: 9999px;
   background: linear-gradient(180deg, #ffe066 0%, #f5b000 45%, #b87300 100%);
   border: 2px solid #fff5a8;
   color: #1a0f00;
-  box-shadow: 0 4px 18px rgba(245, 176, 0, 0.6), inset 0 1px 0 #fff;
+  box-shadow: 0 4px 22px rgba(245, 176, 0, 0.65), inset 0 1px 0 #fff;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  gap: 8px;
+  gap: 10px;
   transition: transform 0.15s ease, box-shadow 0.15s ease;
   user-select: none;
 }
 .start-round-btn:hover {
   transform: scale(1.04);
-  box-shadow: 0 6px 24px rgba(255, 190, 0, 0.85);
+  box-shadow: 0 6px 28px rgba(255, 190, 0, 0.85);
 }
 .start-round-btn:active {
   transform: scale(0.97);
 }
-}
 .start-round-btn .btn-game-icon {
-  width: 18px;
-  height: 18px;
+  width: 20px;
+  height: 20px;
 }
 
 

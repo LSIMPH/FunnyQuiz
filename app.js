@@ -239,6 +239,8 @@ const Game = {
     window.addEventListener('resize', () => {
       if (this.uiScaleMode === 'auto') {
         this.applyAutoFit();
+      } else {
+        this.applyScaleFactor(this.uiScaleFactor);
       }
     });
 
@@ -285,10 +287,12 @@ const Game = {
   },
 
   applyAutoFit() {
+    const winH = window.innerHeight > 200 ? window.innerHeight : 1080;
+    const winW = window.innerWidth > 200 ? window.innerWidth : 1920;
     const topNav = document.querySelector('.top-nav');
     const navHeight = topNav ? topNav.offsetHeight : 44;
-    const availH = window.innerHeight - navHeight - 16;
-    const availW = window.innerWidth - 24;
+    const availH = winH - navHeight - 16;
+    const availW = winW - 24;
 
     // Reset zoom tạm thời về 1.0 để đo scrollHeight thật của active screen
     const container = document.querySelector('.app-container');
@@ -304,8 +308,7 @@ const Game = {
       const scaleW = availW / Math.max(screenW, 1100);
       factor = Math.min(scaleH, scaleW);
     } else {
-      const scaleH = availH / Math.max(screenH, 480);
-      factor = Math.min(1.12, Math.max(1.0, scaleH * 0.95));
+      factor = 1.0;
     }
 
     factor = Math.min(1.25, Math.max(0.72, factor));
@@ -322,6 +325,14 @@ const Game = {
       container.style.zoom = factor;
     }
     document.documentElement.style.setProperty('--ui-scale', factor);
+
+    const winH = window.innerHeight > 200 ? window.innerHeight : 1080;
+    const topNav = document.querySelector('.top-nav');
+    const navHeight = topNav ? topNav.offsetHeight : 44;
+    const availH = winH - navHeight - 16;
+    // Tính toán chiều cao không bị co giãn để màn hình tự trải dài vừa khít 100vh
+    const unscaledAvailH = Math.max(480, Math.round(availH / factor));
+    document.documentElement.style.setProperty('--avail-screen-h', `${unscaledAvailH}px`);
   },
 
   updateScaleUI(customLabel) {
