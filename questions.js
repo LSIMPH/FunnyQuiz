@@ -1,5 +1,5 @@
 // questions.js - CẤU HÌNH CÂU HỎI VÀ DANH SÁCH 4 TỔ
-// Bạn và em có thể dễ dàng chỉnh sửa câu hỏi tại đây hoặc chỉnh sửa trực tiếp trên giao diện Web!
+// Bạn có thể dễ dàng chỉnh sửa câu hỏi tại đây hoặc chỉnh sửa trực tiếp trên giao diện Web!
 
 const DEFAULT_GAME_DATA = {
   // Cấu hình tên và thành viên của 4 Tổ (Vương Quốc)
@@ -8,216 +8,338 @@ const DEFAULT_GAME_DATA = {
       id: 1,
       name: "Tổ 1 - Vương Quốc Rồng Lửa",
       members: [
-        "Nguyễn Văn An", "Trần Thị Bình", "Lê Hoàng Cường", "Phạm Ngọc Dung",
-        "Đỗ Minh Đức", "Vũ Mai Hoa", "Bùi Quốc Hưng", "Hoàng Kim Ngân"
+        "Thu Hà", "Yến Nhi", "Ngọc Hiền", "Tấn Trung", "Hồng Nhung",
+        "Oanh Tuyết", "Hoàng Hân", "Đình Nhật", "Minh Thịnh"
       ]
     },
     {
       id: 2,
       name: "Tổ 2 - Vương Quốc Băng Phong",
       members: [
-        "Đặng Gia Bảo", "Phan Thùy Chi", "Ngô Đình Dũng", "Dương Thu Hà",
-        "Lý Hải Long", "Trương Thảo My", "Võ Thành Nam", "Đoàn Phương Oanh"
+        "Hạnh Thảo", "Hữu Hoàng", "Trầm My", "Huỳnh My", "Lê Trâm", "Ánh Như",
+        "Tuấn Kiệt", "Trương Huy", "Kim Cúc", "Tăng Hiền", "Thanh Thắng"
       ]
     },
     {
       id: 3,
       name: "Tổ 3 - Vương Quốc Lôi Thần",
       members: [
-        "Hồ Quang Quân", "Mai Thị Quỳnh", "Đinh Tấn Sang", "Lâm Mỹ Tâm",
-        "Trịnh Đức Thắng", "Vương Cẩm Tú", "Cao Nhật Uyên", "Tạ Thanh Vinh"
+        "Quốc Khánh", "Trà Đông", "Khánh Linh", "Diễm Hồng",
+        "Kiều Phương", "Bảo An", "Hoàng Quốc", "Hữu Huy"
       ]
     },
     {
       id: 4,
       name: "Tổ 4 - Vương Quốc Đất Mẹ",
       members: [
-        "Nguyễn Thái An", "Lê Phương Bảo", "Trần Đình Cảnh", "Phạm Trúc Diệp",
-        "Hoàng Khắc Huy", "Đỗ Khánh Linh", "Vũ Hoàng Phúc", "Bùi Như Quỳnh"
+        "Tấn Quân", "Hữu Khang", "Văn Huy", "Xuân Trang", "Công Linh",
+        "Huỳnh Lam", "Thúy Nhung", "Võ Trâm", "Văn Phúc", "Hoàng Long"
       ]
     }
   ],
 
-  // VÒNG 1: TỨ KẾT (10 câu tổng - mỗi nhánh 5 câu hoặc dự phòng nhiều câu hơn, thời gian 60 giây/câu)
+  // VÒNG 1: TỨ KẾT (Phần I. Trắc nghiệm - 10 câu đầu)
   round1: [
     {
       id: 1,
       match: "1vs2",
-      question: "Hành tinh nguyên bản trước khi Nữ thần trừng phạt có tên là gì?",
+      question: "Biểu mẫu web (form) được sử dụng chủ yếu để làm gì?",
       options: [
-        "A. HN12A10",
-        "B. HN11A10",
-        "C. Galaxy 12A",
-        "D. Olympus 10"
+        "A. Trang trí giao diện website.",
+        "B. Thu thập dữ liệu từ người dùng.",
+        "C. Tạo hiệu ứng chuyển động.",
+        "D. Chèn hình ảnh vào website."
       ],
-      correctAnswer: 0,
-      explain: "Trong truyền thuyết, hành tinh yên bình này mang tên HN12A10!"
+      correctAnswer: 1,
+      explain: "Đáp án B. Biểu mẫu web (form) dùng để thu thập dữ liệu từ người dùng và gửi về máy chủ xử lý."
     },
     {
       id: 2,
       match: "1vs2",
-      question: "Vì lý do gì mà Nữ Thần nổi cơn thịnh nộ giáng thử thách xuống hành tinh?",
+      question: "Thẻ HTML nào được sử dụng để bao quanh nội dung của một biểu mẫu web?",
       options: [
-        "A. Con người quên dâng lễ vật",
-        "B. Kẻ ngu ngốc trộm nguồn năng lượng đền thờ",
-        "C. Các vương quốc tự ý gây chiến tranh",
-        "D. Thảm họa thiên thạch rơi"
+        "A. <input>",
+        "B. <table>",
+        "C. <form>",
+        "D. <div>"
       ],
-      correctAnswer: 1,
-      explain: "Có một kẻ ngu ngốc vì tham vọng quyền năng đã lẻn vào trộm mất nguồn năng lượng ở đền thờ."
+      correctAnswer: 2,
+      explain: "Đáp án C. Thẻ <form> bao quanh các phần tử nhập liệu và điều khiển của biểu mẫu."
     },
     {
       id: 3,
       match: "1vs2",
-      question: "Trong 5 yếu tố sinh tồn, yếu tố nào khi bị mất sẽ khiến tổ bị xử THUA NGAY LẬP TỨC?",
+      question: "Thuộc tính nào của thẻ <input> dùng để xác định kiểu nhập dữ liệu?",
       options: [
-        "A. Lương thực và Sức khỏe",
-        "B. Vũ khí và Lương thực",
-        "C. Lãnh thổ hoặc Của cải",
-        "D. Chỉ có Lương thực"
+        "A. name",
+        "B. id",
+        "C. value",
+        "D. type"
       ],
-      correctAnswer: 2,
-      explain: "Mất Lãnh thổ = Mất căn cứ (Thua); Mất Của cải = Bạo loạn đầu hàng (Thua)."
+      correctAnswer: 3,
+      explain: "Đáp án D. Thuộc tính type quy định kiểu dữ liệu/điều khiển của thẻ <input> (text, password, radio, checkbox,...)."
     },
     {
       id: 4,
       match: "1vs2",
-      question: "Kim tự tháp Kê-ốp (Ai Cập cổ đại) là kỳ quan duy nhất còn sót lại trong danh sách nào?",
+      question: "Để tạo ô nhập mật khẩu mà các ký tự được che đi, ta sử dụng:",
       options: [
-        "A. 7 kỳ quan thiên nhiên thế giới mới",
-        "B. 7 kỳ quan thế giới cổ đại",
-        "C. Di sản thế giới hiện đại",
-        "D. 7 công trình thế kỷ 20"
+        "A. type=\"text\"",
+        "B. type=\"password\"",
+        "C. type=\"hidden\"",
+        "D. type=\"secret\""
       ],
       correctAnswer: 1,
-      explain: "Đại Kim tự tháp Giza là kỳ quan cổ nhất và duy nhất còn tồn tại trong 7 kỳ quan thế giới cổ đại."
+      explain: "Đáp án B. type=\"password\" giúp ẩn các ký tự mật khẩu khi người dùng nhập."
     },
     {
       id: 5,
       match: "1vs2",
-      question: "Đơn vị cơ bản cấu tạo nên mọi vật chất sống là gì?",
+      question: "Muốn người dùng có thể chọn nhiều sở thích cùng lúc, ta sử dụng:",
       options: [
-        "A. Nguyên tử",
-        "B. Phân tử",
-        "C. Tế bào",
-        "D. Mô"
+        "A. type=\"radio\"",
+        "B. type=\"text\"",
+        "C. type=\"checkbox\"",
+        "D. type=\"password\""
       ],
       correctAnswer: 2,
-      explain: "Tế bào là đơn vị cơ bản cấu tạo nên mọi cơ thể sống."
+      explain: "Đáp án C. type=\"checkbox\" cho phép người dùng chọn nhiều phương án cùng lúc."
     },
     {
       id: 6,
       match: "3vs4",
-      question: "Trong vũ trụ, hành tinh nào gần Mặt Trời nhất?",
+      question: "Khi sử dụng nhiều nút radio trong cùng một nhóm, thuộc tính nào cần có cùng giá trị để chúng chỉ cho phép chọn một phương án?",
       options: [
-        "A. Sao Thủy",
-        "B. Sao Kim",
-        "C. Sao Hỏa",
-        "D. Trái Đất"
+        "A. id",
+        "B. value",
+        "C. name",
+        "D. type"
       ],
-      correctAnswer: 0,
-      explain: "Sao Thủy (Mercury) là hành tinh gần Mặt Trời nhất trong Hệ Mặt Trời."
+      correctAnswer: 2,
+      explain: "Đáp án C. Các nút radio có cùng thuộc tính name sẽ thuộc cùng một nhóm và chỉ chọn được một phương án."
     },
     {
       id: 7,
       match: "3vs4",
-      question: "Khí nào chiếm tỉ lệ phần trăm thể tích lớn nhất trong bầu khí quyển Trái Đất?",
+      question: "Phần tử HTML nào được sử dụng để tạo danh sách lựa chọn thả xuống?",
       options: [
-        "A. Oxy (O2)",
-        "B. Khí Nitơ (N2)",
-        "C. Khí Carbonic (CO2)",
-        "D. Khí Argon (Ar)"
+        "A. <textarea>",
+        "B. <select>",
+        "C. <label>",
+        "D. <fieldset>"
       ],
       correctAnswer: 1,
-      explain: "Khí Nitơ chiếm khoảng 78% thể tích khí quyển."
+      explain: "Đáp án B. Thẻ <select> dùng để tạo danh sách lựa chọn thả xuống."
     },
     {
       id: 8,
       match: "3vs4",
-      question: "Chiến dịch Điện Biên Phủ toàn thắng vào ngày tháng năm nào?",
+      question: "Thẻ nào dùng để khai báo từng lựa chọn bên trong danh sách thả xuống?",
       options: [
-        "A. 30/04/1975",
-        "B. 07/05/1954",
-        "C. 02/09/1945",
-        "D. 19/08/1945"
+        "A. <option>",
+        "B. <legend>",
+        "C. <input>",
+        "D. <label>"
       ],
-      correctAnswer: 1,
-      explain: "Ngày 07/05/1954 đánh dấu chiến thắng lịch sử Điện Biên Phủ lừng lẫy năm châu."
+      correctAnswer: 0,
+      explain: "Đáp án A. Mỗi mục lựa chọn bên trong <select> được khai báo bằng thẻ <option>."
     },
     {
       id: 9,
       match: "3vs4",
-      question: "Nguyên tố hóa học nào có ký hiệu là 'Au' trong bảng tuần hoàn?",
+      question: "Muốn tạo vùng nhập văn bản có nhiều dòng, ta sử dụng thẻ nào?",
       options: [
-        "A. Bạc",
-        "B. Đồng",
-        "C. Vàng",
-        "D. Nhôm"
+        "A. <input type=\"text\">",
+        "B. <textarea>",
+        "C. <textbox>",
+        "D. <paragraph>"
       ],
-      correctAnswer: 2,
-      explain: "'Au' xuất phát từ tiếng Latin 'Aurum' nghĩa là Vàng."
+      correctAnswer: 1,
+      explain: "Đáp án B. Thẻ <textarea> tạo vùng nhập văn bản nhiều dòng."
     },
     {
       id: 10,
       match: "3vs4",
-      question: "Tác phẩm văn học 'Truyện Kiều' do đại thi hào nào sáng tác?",
+      question: "Thuộc tính for của thẻ <label> có tác dụng gì?",
       options: [
-        "A. Nguyễn Trãi",
-        "B. Nguyễn Du",
-        "C. Hồ Xuân Hương",
-        "D. Đoàn Thị Điểm"
+        "A. Xác định màu chữ của nhãn.",
+        "B. Liên kết nhãn với phần tử có id tương ứng.",
+        "C. Tạo nút gửi dữ liệu.",
+        "D. Xác định kích thước biểu mẫu."
       ],
       correctAnswer: 1,
-      explain: "Đoạn trường tân thanh (Truyện Kiều) là kiệt tác của Đại thi hào Nguyễn Du."
+      explain: "Đáp án B. Thuộc tính for liên kết <label> với phần tử nhập liệu có thuộc tính id trùng khớp."
     }
   ],
 
-  // VÒNG 2: CHUNG KẾT 2 TỔ (4 câu Đúng / Sai - Thời gian: 2 phút / câu)
+  // VÒNG 2: CHUNG KẾT 2 TỔ (Phần II. Trắc nghiệm Đúng/Sai - 4 câu)
   round2: [
     {
       id: 1,
-      question: "Mặt Trời mọc ở hướng Đông và lặn ở hướng Tây do Trái Đất tự quay từ Tây sang Đông.",
-      isTrue: true,
-      explain: "Chính xác! Trái Đất quay ngược chiều kim đồng hồ (từ Tây sang Đông) tạo nên hiện tượng này."
+      question: "Câu 1. Xét các nhận định sau về biểu mẫu HTML:",
+      statements: [
+        { label: "a", text: "Thẻ <form> được sử dụng để tạo biểu mẫu web.", isTrue: true },
+        { label: "b", text: "Thuộc tính type=\"checkbox\" cho phép người dùng chọn nhiều phương án.", isTrue: true },
+        { label: "c", text: "Thẻ <legend> dùng để tạo nhãn liên kết với ô nhập liệu.", isTrue: false },
+        { label: "d", text: "Thẻ <input> bắt buộc phải có thẻ đóng </input>.", isTrue: false }
+      ],
+      explain: "a) Đúng — b) Đúng — c) Sai (<legend> là tiêu đề cho <fieldset>, không phải <label>) — d) Sai (<input> là thẻ đơn, không có thẻ đóng)."
     },
     {
       id: 2,
-      question: "Vạn Lý Trường Thành của Trung Quốc có thể nhìn thấy rõ ràng bằng mắt thường từ Trạm Vũ trụ Quốc tế (ISS) mà không cần ống kính phóng đại.",
-      isTrue: false,
-      explain: "Sai! Các phi hành gia NASA đã khẳng định Vạn Lý Trường Thành rất hẹp và chìm vào địa hình, không thể thấy bằng mắt thường."
+      question: "Câu 2. Cho đoạn mã HTML sau và xét tính đúng/sai của các nhận định:",
+      code: "<form action=\"xuly.php\" method=\"post\">\n    <label for=\"hoten\">Họ tên:</label>\n    <input type=\"text\" id=\"hoten\" name=\"hoten\">\n    <input type=\"submit\" value=\"Gửi\">\n</form>",
+      statements: [
+        { label: "a", text: "Biểu mẫu sử dụng phương thức gửi dữ liệu POST.", isTrue: true },
+        { label: "b", text: "Khi nhấn vào chữ \"Họ tên:\", ô nhập tương ứng sẽ được đưa vào trạng thái focus.", isTrue: true },
+        { label: "c", text: "Thuộc tính action xác định kiểu dữ liệu của ô nhập.", isTrue: false },
+        { label: "d", text: "Nút \"Gửi\" được tạo bằng thẻ <input type=\"submit\">.", isTrue: true }
+      ],
+      explain: "a) Đúng — b) Đúng (do for=\"hoten\" liên kết với id=\"hoten\") — c) Sai (action xác định địa chỉ nhận dữ liệu) — d) Đúng."
     },
     {
       id: 3,
-      question: "Vận tốc của ánh sáng trong chân không lớn hơn vận tốc của âm thanh trong không khí.",
-      isTrue: true,
-      explain: "Đúng! Ánh sáng truyền xấp xỉ 300.000 km/s, trong khi âm thanh chỉ khoảng 343 m/s."
+      question: "Câu 3. Phát biểu về các phần tử lựa chọn trong HTML:",
+      statements: [
+        { label: "a", text: "Các nút radio có cùng giá trị thuộc tính name thuộc cùng một nhóm lựa chọn.", isTrue: true },
+        { label: "b", text: "Các nút checkbox cùng name chỉ cho phép chọn duy nhất một phương án.", isTrue: false },
+        { label: "c", text: "Thẻ <option> được sử dụng để khai báo các lựa chọn trong <select>.", isTrue: true },
+        { label: "d", text: "Thẻ <datalist> có thể cung cấp danh sách gợi ý cho ô nhập liệu.", isTrue: true }
+      ],
+      explain: "a) Đúng — b) Sai (checkbox cho phép chọn nhiều phương án dù cùng name) — c) Đúng — d) Đúng."
     },
     {
       id: 4,
-      question: "Cá voi xanh là loài động vật lớn nhất từng được biết đến từng tồn tại trên Trái Đất, lớn hơn cả các loài khủng long khổng lồ.",
-      isTrue: true,
-      explain: "Đúng! Cá voi xanh có thể dài hơn 30 mét và nặng tới gần 200 tấn, vượt xa mọi loài khủng long đã biết."
+      question: "Câu 4. Phát biểu về các thuộc tính và thẻ trong biểu mẫu HTML:",
+      statements: [
+        { label: "a", text: "Thuộc tính id có thể được sử dụng để liên kết với thuộc tính for của thẻ <label>.", isTrue: true },
+        { label: "b", text: "Thuộc tính value có thể xác định giá trị gửi đi của một phần tử nhập liệu.", isTrue: true },
+        { label: "c", text: "Thuộc tính method dùng để xác định địa chỉ nhận dữ liệu biểu mẫu.", isTrue: false },
+        { label: "d", text: "Một biểu mẫu <form> có thể chứa nhiều nhóm <fieldset>.", isTrue: true }
+      ],
+      explain: "a) Đúng — b) Đúng — c) Sai (method xác định phương thức gửi GET/POST, địa chỉ là action) — d) Đúng."
     }
   ],
 
-  // VÒNG ANH HÙNG: ĐẨY NHANH 10 CÂU (Mỗi câu 30 giây, trả lời đúng +1 điểm)
+  // VÒNG ANH HÙNG: ĐẨY NHANH 10 CÂU (Phần III. Trắc nghiệm nhiều lựa chọn - 10 câu cuối)
   heroRound: [
-    { id: 1, question: "Thủ đô của nước Pháp là gì?", answer: "Paris" },
-    { id: 2, question: "1 năm dương lịch thông thường (không nhuận) có bao nhiêu ngày?", answer: "365 ngày" },
-    { id: 3, question: "Hành tinh nào được mệnh danh là 'Hành tinh Đỏ'?", answer: "Sao Hỏa (Mars)" },
-    { id: 4, question: "Tam giác có 3 cạnh bằng nhau gọi là tam giác gì?", answer: "Tam giác đều" },
-    { id: 5, question: "Công thức hóa học của nước là gì?", answer: "H2O" },
-    { id: 6, question: "Ai là người phát minh ra bóng đèn sợi đốt thương mại thành công?", answer: "Thomas Edison" },
-    { id: 7, question: "Đỉnh núi nào cao nhất thế giới hiện nay?", answer: "Đỉnh Everest (Chomolungma)" },
-    { id: 8, question: "Quốc kỳ Việt Nam có ngôi sao màu gì?", answer: "Màu Vàng" },
-    { id: 9, question: "Bản Tuyên ngôn Độc lập của Việt Nam được Bác Hồ đọc tại quảng trường nào?", answer: "Quảng trường Ba Đình" },
-    { id: 10, question: "Loài chim nào là biểu tượng của hòa bình?", answer: "Chim Bồ Câu" }
+    {
+      id: 1,
+      question: "Câu 11. Thẻ <fieldset> được sử dụng để làm gì?",
+      options: [
+        "A. Tạo ô nhập mật khẩu.",
+        "B. Tạo nút gửi biểu mẫu.",
+        "C. Nhóm các phần tử có liên quan trong biểu mẫu.",
+        "D. Tạo danh sách lựa chọn."
+      ],
+      answer: "C. Nhóm các phần tử có liên quan trong biểu mẫu."
+    },
+    {
+      id: 2,
+      question: "Câu 12. Thẻ <legend> có chức năng gì?",
+      options: [
+        "A. Tạo tiêu đề cho nhóm phần tử trong <fieldset>.",
+        "B. Tạo nút gửi biểu mẫu.",
+        "C. Tạo ô nhập văn bản.",
+        "D. Tạo danh sách thả xuống."
+      ],
+      answer: "A. Tạo tiêu đề cho nhóm phần tử trong <fieldset>."
+    },
+    {
+      id: 3,
+      question: "Câu 13. Thuộc tính name của phần tử nhập liệu thường được sử dụng để làm gì?",
+      options: [
+        "A. Thay đổi màu sắc của phần tử.",
+        "B. Xác định tên dữ liệu khi gửi biểu mẫu.",
+        "C. Tạo đường viền cho ô nhập.",
+        "D. Ẩn nội dung người dùng nhập."
+      ],
+      answer: "B. Xác định tên dữ liệu khi gửi biểu mẫu."
+    },
+    {
+      id: 4,
+      question: "Câu 14. Trong thẻ <input>, thuộc tính value thường dùng để làm gì?",
+      options: [
+        "A. Xác định giá trị của phần tử nhập liệu.",
+        "B. Xác định màu nền.",
+        "C. Xác định kích thước chữ.",
+        "D. Xác định vị trí phần tử."
+      ],
+      answer: "A. Xác định giá trị của phần tử nhập liệu."
+    },
+    {
+      id: 5,
+      question: "Câu 15. Để tạo nút gửi dữ liệu của biểu mẫu, ta sử dụng:",
+      options: [
+        "A. type=\"text\"",
+        "B. type=\"radio\"",
+        "C. type=\"submit\"",
+        "D. type=\"checkbox\""
+      ],
+      answer: "C. type=\"submit\""
+    },
+    {
+      id: 6,
+      question: "Câu 16. Thẻ HTML nào cho phép người dùng chọn tệp từ thiết bị?",
+      options: [
+        "A. <input type=\"file\">",
+        "B. <input type=\"text\">",
+        "C. <input type=\"radio\">",
+        "D. <input type=\"password\">"
+      ],
+      answer: "A. <input type=\"file\">"
+    },
+    {
+      id: 7,
+      question: "Câu 17. Thuộc tính action trong thẻ <form> dùng để làm gì?",
+      options: [
+        "A. Xác định địa chỉ nhận và xử lý dữ liệu biểu mẫu.",
+        "B. Xác định màu nền biểu mẫu.",
+        "C. Xác định số lượng ô nhập liệu.",
+        "D. Xác định kiểu chữ của biểu mẫu."
+      ],
+      answer: "A. Xác định địa chỉ nhận và xử lý dữ liệu biểu mẫu."
+    },
+    {
+      id: 8,
+      question: "Câu 18. Thuộc tính method trong thẻ <form> dùng để xác định điều gì?",
+      options: [
+        "A. Tên của biểu mẫu.",
+        "B. Phương thức gửi dữ liệu.",
+        "C. Kích thước biểu mẫu.",
+        "D. Màu sắc của biểu mẫu."
+      ],
+      answer: "B. Phương thức gửi dữ liệu."
+    },
+    {
+      id: 9,
+      question: "Câu 19. Thẻ <input> trong HTML có đặc điểm nào?",
+      options: [
+        "A. Luôn phải có thẻ đóng.",
+        "B. Là thẻ đơn, không cần thẻ đóng.",
+        "C. Chỉ được sử dụng bên trong <table>.",
+        "D. Chỉ dùng để nhập văn bản."
+      ],
+      answer: "B. Là thẻ đơn, không cần thẻ đóng."
+    },
+    {
+      id: 10,
+      question: "Câu 20. Thẻ <datalist> thường được sử dụng với phần tử nào để cung cấp danh sách gợi ý khi nhập dữ liệu?",
+      options: [
+        "A. <textarea>",
+        "B. <select>",
+        "C. <input>",
+        "D. <fieldset>"
+      ],
+      answer: "C. <input>"
+    }
   ],
 
   // VÒNG BOSS: CÂU HỎI TỰ LUẬN 5 PHÚT VỚI NỮ THẦN
   bossRound: {
     title: "PHÁN QUYẾT TỐI THƯỢNG CỦA NỮ THẦN HN12A10",
-    question: "Hỡi Đại Anh Hùng của hành tinh HN12A10! Hãy trình bày trước Nữ thần: 'Nếu nắm trong tay quyền năng tối thượng tái sinh hành tinh, ngươi sẽ chọn bảo vệ điều gì đầu tiên để 4 vương quốc mãi mãi hòa bình và không bao giờ xảy ra chiến tranh nữa?'",
+    question: "Dựa vào hình ảnh biểu mẫu 'ĐĂNG KÝ THÔNG TIN' và các thẻ/thuộc tính HTML gợi ý bên phải, hãy trình bày cách thiết kế biểu mẫu HTML hoàn chỉnh cho từng trường thông tin (Họ và tên, Mật khẩu, Giới tính, Sở thích, Lớp học, Ghi chú và nút Gửi đăng ký).",
+    image: "assets/images/cauhoituluan.jpg",
     timeLimit: 300, // 5 phút (300 giây)
     instructions: "Đại Anh Hùng có 5 phút suy nghĩ và thuyết trình trước toàn thể hội đồng Nữ thần và các vương quốc."
   }
