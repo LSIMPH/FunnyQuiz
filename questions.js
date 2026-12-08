@@ -17,7 +17,7 @@ const DEFAULT_GAME_DATA = {
       name: "Tổ 2 - Vương Quốc Băng Phong",
       members: [
         "Hạnh Thảo", "Hữu Hoàng", "Trầm My", "Huỳnh My", "Lê Trâm", "Ánh Như",
-        "Tuấn Kiệt", "Trương Huy", "Kim Cúc", "Tăng Hiền", "Thanh Thắng"
+        "Tuấn Kiệt", "Trương Huy", "Kim Cúc", "Tăng Hiền"
       ]
     },
     {
@@ -25,7 +25,7 @@ const DEFAULT_GAME_DATA = {
       name: "Tổ 3 - Vương Quốc Lôi Thần",
       members: [
         "Quốc Khánh", "Trà Đông", "Khánh Linh", "Diễm Hồng",
-        "Kiều Phương", "Bảo An", "Hoàng Quốc", "Hữu Huy"
+        "Kiều Phương", "Bảo An", "Hoàng Quốc", "Hữu Huy", "Thanh Thắng"
       ]
     },
     {

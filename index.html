@@ -30,12 +30,13 @@
 
     <!-- Stepper Navigation -->
     <nav class="round-stepper" aria-label="Tiến trình trò chơi">
-      <button type="button" class="step-item active" onclick="Game.switchScreen(0)" title="Cốt Truyện Huyền Thoại">0. Cốt Truyện</button>
-      <button type="button" class="step-item" onclick="Game.switchScreen(1)" title="Bốn Vương Quốc & Lễ Phong Vua">1. 4 Vương Quốc</button>
-      <button type="button" class="step-item" onclick="Game.switchScreen(2)" title="Vòng 1: Tứ Kết Đấu Loại">2. Tứ Kết</button>
-      <button type="button" class="step-item" onclick="Game.switchScreen(3)" title="Vòng 2: Chung Kết Đối Đầu">3. Chung Kết</button>
-      <button type="button" class="step-item" onclick="Game.switchScreen(4)" title="Vòng 3: Đấu Trường Anh Hùng">4. Anh Hùng</button>
-      <button type="button" class="step-item" onclick="Game.switchScreen(5)" title="Vòng Cuối: Phán Quyết Nữ Thần">5. Đấu Boss</button>
+      <button type="button" class="step-item active" data-screen="diagram" onclick="Game.switchScreen('diagram')" title="Sơ Đồ Kiến Thức Bài 12">Sơ Đồ</button>
+      <button type="button" class="step-item" data-screen="0" onclick="Game.switchScreen(0)" title="Cốt Truyện Huyền Thoại">0. Cốt Truyện</button>
+      <button type="button" class="step-item" data-screen="1" onclick="Game.switchScreen(1)" title="Bốn Vương Quốc & Lễ Phong Vua">1. 4 Vương Quốc</button>
+      <button type="button" class="step-item" data-screen="2" onclick="Game.switchScreen(2)" title="Vòng 1: Tứ Kết Đấu Loại">2. Tứ Kết</button>
+      <button type="button" class="step-item" data-screen="3" onclick="Game.switchScreen(3)" title="Vòng 2: Chung Kết Đối Đầu">3. Chung Kết</button>
+      <button type="button" class="step-item" data-screen="4" onclick="Game.switchScreen(4)" title="Vòng 3: Đấu Trường Anh Hùng">4. Anh Hùng</button>
+      <button type="button" class="step-item" data-screen="5" onclick="Game.switchScreen(5)" title="Vòng Cuối: Phán Quyết Nữ Thần">5. Đấu Boss</button>
     </nav>
 
     <div class="header-controls">
@@ -114,8 +115,38 @@
   <!-- ================= MAIN APP CONTAINER ================= -->
   <main class="app-container">
 
+    <!-- ================= SCREEN DIAGRAM: SƠ ĐỒ KIẾN THỨC BÀI 12 ================= -->
+    <section id="screen-diagram" class="screen active">
+      <div class="diagram-screen-wrap">
+        <div class="diagram-header-bar">
+          <div class="diagram-title-group">
+            <img src="assets/icons/scroll.svg" class="title-game-icon" alt="">
+            <div>
+              <h1 class="diagram-title">SƠ ĐỒ KIẾN THỨC: BÀI 12 — TẠO BIỂU MẪU (HTML)</h1>
+              <p class="diagram-subtitle">Ôn tập nhanh cấu trúc &amp; thẻ biểu mẫu trước khi bước vào Đại Chiến Vận Mệnh</p>
+            </div>
+          </div>
+          <div class="diagram-header-actions">
+            <button type="button" class="btn-ctrl" onclick="Game.openDiagramZoom()" title="Phóng to sơ đồ toàn màn hình">
+              <img src="assets/icons/expand.svg" class="mini-game-icon" alt=""> Phóng To
+            </button>
+            <button type="button" class="big-action-btn diagram-start-btn" onclick="Game.switchScreen(0)">
+              <img src="assets/icons/swords.svg" class="btn-game-icon" alt=""> VÀO GAME: ĐẠI CHIẾN VẬN MỆNH ➔
+            </button>
+          </div>
+        </div>
+
+        <div class="diagram-stage-card" onclick="Game.openDiagramZoom()" title="Click để phóng to sơ đồ">
+          <img src="assets/images/TITLE.jfif" class="diagram-hero-img" alt="Sơ đồ Bài 12: Tạo biểu mẫu (HTML)">
+          <span class="boss-zoom-hint">
+            <img src="assets/icons/expand.svg" class="mini-status-icon" alt=""> Phóng to sơ đồ
+          </span>
+        </div>
+      </div>
+    </section>
+
     <!-- ================= SCREEN 0: CỐT TRUYỆN ================= -->
-    <section id="screen-0" class="screen active">
+    <section id="screen-0" class="screen">
       <div class="story-hero">
         <div class="story-subtitle">THIÊN ANH HÙNG CA HỌC ĐƯỜNG</div>
         <h1 class="story-title">ĐẠI CHIẾN VẬN MỆNH HN12A10</h1>
@@ -207,7 +238,10 @@
         <!-- ĐỘI A -->
         <div class="side-team-panel" id="r1-panel-teamA">
           <div class="team-panel-head">
-            <div class="kingdom-badge-tag" id="r1-teamA-badge">TỔ 1</div>
+            <div class="team-panel-top-row">
+              <img id="r1-teamA-crest" src="assets/icons/crest-dragon.svg" class="side-team-crest" alt="">
+              <div class="kingdom-badge-tag" id="r1-teamA-badge">TỔ 1</div>
+            </div>
             <h3 class="kingdom-name" id="r1-teamA-name">Tổ 1</h3>
             <div class="king-privilege" id="r1-teamA-king"><img src="assets/icons/crown.svg" class="mini-crown-icon" alt=""> Vua: Đang chọn...</div>
           </div>
@@ -298,7 +332,10 @@
         <!-- ĐỘI B -->
         <div class="side-team-panel" id="r1-panel-teamB">
           <div class="team-panel-head">
-            <div class="kingdom-badge-tag" id="r1-teamB-badge">TỔ 2</div>
+            <div class="team-panel-top-row">
+              <img id="r1-teamB-crest" src="assets/icons/crest-ice.svg" class="side-team-crest" alt="">
+              <div class="kingdom-badge-tag" id="r1-teamB-badge">TỔ 2</div>
+            </div>
             <h3 class="kingdom-name" id="r1-teamB-name">Tổ 2</h3>
             <div class="king-privilege" id="r1-teamB-king"><img src="assets/icons/crown.svg" class="mini-crown-icon" alt=""> Vua: Đang chọn...</div>
           </div>
@@ -343,16 +380,19 @@
 
     <!-- ================= SCREEN 3: VÒNG 2 (CHUNG KẾT ĐÚNG / SAI) ================= -->
     <section id="screen-3" class="screen">
-      <div class="screen-header">
+      <div class="screen-header screen-header-compact">
         <h2 class="screen-title"><img src="assets/icons/shield.png" class="title-game-icon" alt=""> VÒNG 2: CHUNG KẾT VƯƠNG QUỐC</h2>
-        <p class="screen-desc">2 Tổ Thắng Tranh Hùng! 4 Câu Hỏi Đúng / Sai (2 phút / câu). Tìm ra Tổ Vô Địch Toàn Năng!</p>
+        <p class="screen-desc">2 Tổ Thắng Tranh Hùng • 4 Câu Đúng / Sai (2 phút/câu) — Tìm ra Tổ Vô Địch Toàn Năng</p>
       </div>
 
       <div class="arena-layout-3col">
         <!-- Đội Vô địch Nhánh 1 -->
         <div class="side-team-panel" id="r2-panel-teamA">
           <div class="team-panel-head">
-            <div class="kingdom-badge-tag">QUÁN QUÂN NHÁNH 1</div>
+            <div class="team-panel-top-row">
+              <img id="r2-teamA-crest" src="assets/icons/crest-dragon.svg" class="side-team-crest" alt="">
+              <div class="kingdom-badge-tag">QUÁN QUÂN NHÁNH 1</div>
+            </div>
             <h3 class="kingdom-name" id="r2-teamA-name">Tổ Thắng 1</h3>
             <div class="king-privilege" id="r2-teamA-king"><img src="assets/icons/crown.svg" class="mini-crown-icon" alt=""> Vua: ...</div>
           </div>
@@ -449,7 +489,10 @@
         <!-- Đội Vô địch Nhánh 2 -->
         <div class="side-team-panel" id="r2-panel-teamB">
           <div class="team-panel-head">
-            <div class="kingdom-badge-tag">QUÁN QUÂN NHÁNH 2</div>
+            <div class="team-panel-top-row">
+              <img id="r2-teamB-crest" src="assets/icons/crest-thunder.svg" class="side-team-crest" alt="">
+              <div class="kingdom-badge-tag">QUÁN QUÂN NHÁNH 2</div>
+            </div>
             <h3 class="kingdom-name" id="r2-teamB-name">Tổ Thắng 2</h3>
             <div class="king-privilege" id="r2-teamB-king"><img src="assets/icons/crown.svg" class="mini-crown-icon" alt=""> Vua: ...</div>
           </div>
@@ -489,9 +532,9 @@
 
     <!-- ================= SCREEN 4: VÒNG ANH HÙNG ================= -->
     <section id="screen-4" class="screen">
-      <div class="screen-header">
+      <div class="screen-header screen-header-compact">
         <h2 class="screen-title"><img src="assets/icons/lightning.svg" class="title-game-icon" alt=""> VÒNG ANH HÙNG: ĐẨY NHANH TỐC ĐỘ</h2>
-        <p class="screen-desc">10 câu hỏi chớp nhoáng (30s/câu). Đúng +1 điểm. Người cao điểm nhất sẽ bước lên diện kiến Nữ Thần!</p>
+        <p class="screen-desc">10 câu chớp nhoáng (30s/câu) • Đúng +1 điểm — Người cao điểm nhất bước vào Phán Quyết Nữ Thần</p>
       </div>
 
       <div class="hero-round-container">
@@ -588,56 +631,72 @@
         <div class="boss-avatar-box">
           <img src="assets/icons/temple.svg" class="boss-temple-svg" alt="Nữ Thần">
         </div>
-        <h2 class="boss-title">PHÁN QUYẾT TỐI THƯỢNG CỦA NỮ THẦN HN12A10</h2>
-        <p class="boss-champion-line">
-          Đại Anh Hùng Đại Diện Toàn Cõi Nhân Loại:
-          <span id="boss-champion-name" class="boss-champion-name">Đang xác định...</span>
-        </p>
+        <div class="boss-banner-text">
+          <h2 class="boss-title">PHÁN QUYẾT TỐI THƯỢNG CỦA NỮ THẦN HN12A10</h2>
+          <p class="boss-champion-line">
+            Đại Anh Hùng Đại Diện Toàn Cõi Nhân Loại:
+            <span id="boss-champion-name" class="boss-champion-name">Đang xác định...</span>
+          </p>
+        </div>
       </div>
 
       <div class="boss-arena-body">
-        <div class="timer-wrapper">
-          <div class="timer-top-row">
-            <div class="timer-label-group">
-              <img src="assets/icons/torch.svg" class="timer-flair-icon" alt="">
-              <div class="timer-display" id="boss-timer">05:00</div>
+        <div class="boss-workspace-grid">
+          <div class="boss-essay-card">
+            <div class="boss-essay-tag">
+              <img src="assets/icons/scroll.svg" class="mini-game-icon" alt="">
+              <span>CÂU HỎI TỰ LUẬN TỐI THƯỢNG (5 PHÚT)</span>
             </div>
-            <div class="timer-controls">
-              <button type="button" class="btn-ctrl btn-sm" onclick="Game.startTimer(300, true)">▶ Chạy 5 Phút</button>
-              <button type="button" class="btn-ctrl btn-sm" onclick="Game.pauseTimer()">⏸ Dừng</button>
-              <button type="button" class="btn-ctrl btn-sm" onclick="Game.resetTimer(300, true)">↺ Đặt Lại</button>
+            <div class="question-text boss-question-text" id="boss-question-text">
+              Nội dung câu hỏi tự luận phán quyết...
+            </div>
+            <div id="boss-image-wrap" class="boss-image-wrap" style="display: none;" onclick="Game.openBossImageZoom()" title="Click để phóng to hình minh họa">
+              <img id="boss-question-image" alt="Câu hỏi tự luận">
+              <span class="boss-zoom-hint">
+                <img src="assets/icons/expand.svg" class="mini-status-icon" alt=""> Phóng to hình
+              </span>
             </div>
           </div>
-          <div class="rpg-mana-track" title="Năng Lượng Thời Gian">
-            <div class="rpg-mana-fill mana-high" id="boss-mana-bar" style="width: 100%;"></div>
-          </div>
-        </div>
 
-        <div class="boss-essay-card">
-          <div class="boss-essay-tag">
-            <img src="assets/icons/scroll.svg" class="mini-game-icon" alt="">
-            <span>CÂU HỎI TỰ LUẬN TỐI THƯỢNG (5 PHÚT)</span>
-          </div>
-          <div class="question-text boss-question-text" id="boss-question-text">
-            Nội dung câu hỏi tự luận phán quyết...
-          </div>
-          <div id="boss-image-wrap" class="boss-image-wrap" style="display: none;">
-            <img id="boss-question-image" alt="Câu hỏi tự luận">
-          </div>
-          <div class="boss-instructions" id="boss-instructions">
-            Đại Anh Hùng có 5 phút suy nghĩ và thuyết trình trước toàn thể hội đồng Nữ thần và các vương quốc.
-          </div>
-        </div>
+          <div class="boss-side-controls">
+            <div class="timer-wrapper">
+              <div class="timer-top-row">
+                <div class="timer-label-group">
+                  <img src="assets/icons/torch.svg" class="timer-flair-icon" alt="">
+                  <div class="timer-display" id="boss-timer">05:00</div>
+                </div>
+                <div class="timer-controls">
+                  <button type="button" class="btn-ctrl btn-sm" onclick="Game.startTimer(300, true)">▶ Chạy 5 Phút</button>
+                  <button type="button" class="btn-ctrl btn-sm" onclick="Game.pauseTimer()">⏸ Dừng</button>
+                  <button type="button" class="btn-ctrl btn-sm" onclick="Game.resetTimer(300, true)">↺ Đặt Lại</button>
+                </div>
+              </div>
+              <div class="rpg-mana-track" title="Năng Lượng Thời Gian">
+                <div class="rpg-mana-fill mana-high" id="boss-mana-bar" style="width: 100%;"></div>
+              </div>
+            </div>
 
-        <div class="boss-btn-grid">
-          <button type="button" class="btn-boss-ending boss-win" onclick="Game.playCinematic('WIN')">
-            <img src="assets/icons/trophy.svg" class="btn-game-icon" alt="">
-            <span>THẮNG CUỘC: THẾ GIỚI ĐƯỢC CỨU</span>
-          </button>
-          <button type="button" class="btn-boss-ending boss-lose" onclick="Game.playCinematic('LOSE')">
-            <img src="assets/icons/skull.svg" class="btn-game-icon" alt="">
-            <span>THẤT BẠI: HÀNH TINH BỊ HUỶ DIỆT</span>
-          </button>
+            <div class="boss-instructions-box">
+              <div class="boss-instructions-label">
+                <img src="assets/icons/torch.svg" class="mini-game-icon" alt="">
+                <span>THỂ LỆ PHÁN QUYẾT</span>
+              </div>
+              <div class="boss-instructions" id="boss-instructions">
+                Đại Anh Hùng có 5 phút suy nghĩ và thuyết trình trước toàn thể hội đồng Nữ thần và các vương quốc.
+              </div>
+            </div>
+
+            <div class="boss-btn-grid">
+              <button type="button" class="btn-boss-ending boss-win" onclick="Game.playCinematic('WIN')">
+                <img src="assets/icons/trophy.svg" class="btn-game-icon" alt="">
+                <span>THẮNG CUỘC: THẾ GIỚI ĐƯỢC CỨU</span>
+              </button>
+              <button type="button" class="btn-boss-ending boss-lose" onclick="Game.playCinematic('LOSE')">
+                <img src="assets/icons/skull.svg" class="btn-game-icon" alt="">
+                <span>THẤT BẠI: HÀNH TINH BỊ HUỶ DIỆT</span>
+              </button>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -949,6 +1008,15 @@
         <button type="button" class="btn-ctrl" onclick="UI.resolveConfirm(false)">Hủy bỏ</button>
         <button type="button" class="btn-judge btn-loss" id="confirm-modal-ok" onclick="UI.resolveConfirm(true)">Xác nhận</button>
       </div>
+    </div>
+  </div>
+
+
+  <!-- ================= MODAL: PHÓNG TO HÌNH ẢNH VÒNG BOSS ================= -->
+  <div class="modal-overlay" id="modal-image-zoom" onclick="Game.closeBossImageZoom()">
+    <div class="image-zoom-modal-content" onclick="event.stopPropagation()">
+      <button type="button" class="btn-ctrl btn-sm image-zoom-close" onclick="Game.closeBossImageZoom()">✕ Đóng</button>
+      <img id="zoom-image-target" src="" alt="Phóng to câu hỏi tự luận">
     </div>
   </div>
 

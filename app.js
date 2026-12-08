@@ -243,7 +243,8 @@ const FX = {
 
 // ================= BỘ ĐIỀU KHIỂN GAME CHÍNH =================
 const Game = {
-  currentScreen: 0,
+  currentScreen: 'diagram',
+  screenOrder: ['diagram', 0, 1, 2, 3, 4, 5],
   data: null,
   teams: [],
 
@@ -308,6 +309,13 @@ const Game = {
     4: { theme: 'theme-earth', crest: 'assets/icons/crest-nature.svg', crestClass: 'crest-nature', element: 'Đất Mẹ' }
   },
 
+  applyFactionTheme(el, teamId) {
+    if (!el) return;
+    el.classList.remove('theme-fire', 'theme-ice', 'theme-thunder', 'theme-earth');
+    const meta = this.factionMeta[teamId];
+    if (meta?.theme) el.classList.add(meta.theme);
+  },
+
   init() {
     this.loadData();
     this.initDisplaySize();
@@ -366,7 +374,7 @@ const Game = {
 
   // ================= DỮ LIỆU & CHUYỂN MÀN HÌNH =================
   loadData() {
-    const DATA_VERSION = '2026-12-07-html-form-v1';
+    const DATA_VERSION = '2026-12-08-html-form-v2';
     const savedVersion = localStorage.getItem('HN12A10_QUIZ_DATA_VERSION');
     const saved = localStorage.getItem('HN12A10_QUIZ_DATA');
 
@@ -426,9 +434,13 @@ const Game = {
     const target = document.getElementById(`screen-${screenIndex}`);
     if (target) target.classList.add('active');
 
-    document.querySelectorAll('.step-item').forEach((step, idx) => {
-      step.classList.toggle('active', idx === screenIndex);
-      step.classList.toggle('completed', idx < screenIndex);
+    const targetOrder = this.screenOrder.indexOf(screenIndex);
+    document.querySelectorAll('.step-item').forEach((step) => {
+      const raw = step.dataset.screen;
+      const stepKey = raw === 'diagram' ? 'diagram' : Number(raw);
+      const stepOrder = this.screenOrder.indexOf(stepKey);
+      step.classList.toggle('active', stepKey === screenIndex);
+      step.classList.toggle('completed', stepOrder !== -1 && targetOrder !== -1 && stepOrder < targetOrder);
     });
 
     if (screenIndex === 1) {
@@ -606,7 +618,7 @@ const Game = {
     if (!bar) return;
 
     bar.innerHTML = this.teams.map(team => {
-      const meta = this.factionMeta[team.id] || { crest: 'assets/icons/swords.svg' };
+      const meta = this.factionMeta[team.id] || { theme: 'theme-fire', crest: 'assets/icons/swords.svg' };
       const matchKey = (team.id === 1 || team.id === 2) ? '1vs2' : '3vs4';
       const isActive = this.currentMatch === matchKey;
 
@@ -621,7 +633,7 @@ const Game = {
 
       const p = team.pillars;
       return `
-        <div class="kingdom-bar-pill ${isActive ? 'is-active' : ''} ${team.isEliminated ? 'is-cooked' : ''}"
+        <div class="kingdom-bar-pill ${meta.theme || ''} ${isActive ? 'is-active' : ''} ${team.isEliminated ? 'is-cooked' : ''}"
              onclick="Game.setMatch('${matchKey}', false)"
              title="Click để chuyển sang nhánh đấu của ${this.shortTeamName(team)}">
           <div class="bar-pill-info">
@@ -874,32 +886,28 @@ const Game = {
 
       if (isKing) {
         return `
-          <div class="roster-member-row is-king">
+          <div class="roster-member-row is-king" title="${m} — Vua (Miễn đấu)">
             <span class="roster-m-name"><img src="assets/icons/crown.svg" class="mini-crown-icon" alt=""> ${m}</span>
-            <span class="roster-tag tag-king">Vua</span>
           </div>
         `;
       }
       if (casualty) {
         return `
-          <div class="roster-member-row is-casualty" title="Bị loại: ${casualty.reason}">
+          <div class="roster-member-row is-casualty" title="${m} — Bị loại: ${casualty.reason}">
             <span class="roster-m-name"><img src="assets/icons/skull.svg" class="mini-status-icon" alt=""> ${m}</span>
-            <span class="roster-tag tag-casualty">${casualty.reason}</span>
           </div>
         `;
       }
       if (isFighter) {
         return `
-          <div class="roster-member-row is-active-fighter">
+          <div class="roster-member-row is-active-fighter" title="${m} — Đang ra trận">
             <span class="roster-m-name"><img src="assets/icons/swords.svg" class="mini-status-icon" alt=""> ${m}</span>
-            <span class="roster-tag tag-fighter">Ra trận</span>
           </div>
         `;
       }
       return `
-        <div class="roster-member-row">
-          <span class="roster-m-name"><img src="assets/icons/swords.svg" class="mini-status-icon" alt=""> ${m}</span>
-          <span class="roster-tag tag-ready">Sẵn sàng</span>
+        <div class="roster-member-row" title="${m} — Sẵn sàng">
+          <span class="roster-m-name"><span class="roster-dot-ready" aria-hidden="true"></span> ${m}</span>
         </div>
       `;
     }).join('');
@@ -910,14 +918,27 @@ const Game = {
     const tB = this.r1CurrentTeamB;
     if (!tA || !tB) return;
 
+    const metaA = this.factionMeta[tA.id] || { crest: 'assets/icons/crest-dragon.svg', element: 'Vương Quốc' };
+    const metaB = this.factionMeta[tB.id] || { crest: 'assets/icons/crest-ice.svg', element: 'Vương Quốc' };
+
+    const panelA = document.getElementById('r1-panel-teamA');
+    this.applyFactionTheme(panelA, tA.id);
+    const crestA = document.getElementById('r1-teamA-crest');
+    if (crestA) { crestA.src = metaA.crest; crestA.alt = metaA.element; }
+
     document.getElementById('r1-teamA-badge').textContent = `TỔ ${tA.id}`;
     document.getElementById('r1-teamA-name').textContent = tA.name;
     document.getElementById('r1-teamA-king').innerHTML = `<img src="assets/icons/crown.svg" class="mini-crown-icon" alt=""> Vua: ${tA.king || 'Chưa chọn'}`;
     const heroElA = document.getElementById('r1-teamA-hero');
     if (heroElA) heroElA.textContent = this.r1ActiveHeroA || 'Chưa triệu hồi';
     document.getElementById('r1-teamA-pillars').innerHTML = this.renderPillarsHTML(tA);
-    document.getElementById('r1-panel-teamA').classList.toggle('is-defeated', tA.isEliminated);
+    if (panelA) panelA.classList.toggle('is-defeated', tA.isEliminated);
     this.renderTeamRoster(tA, this.r1ActiveHeroA, 'r1-teamA-roster-list', 'r1-teamA-roster-count');
+
+    const panelB = document.getElementById('r1-panel-teamB');
+    this.applyFactionTheme(panelB, tB.id);
+    const crestB = document.getElementById('r1-teamB-crest');
+    if (crestB) { crestB.src = metaB.crest; crestB.alt = metaB.element; }
 
     document.getElementById('r1-teamB-badge').textContent = `TỔ ${tB.id}`;
     document.getElementById('r1-teamB-name').textContent = tB.name;
@@ -925,7 +946,7 @@ const Game = {
     const heroElB = document.getElementById('r1-teamB-hero');
     if (heroElB) heroElB.textContent = this.r1ActiveHeroB || 'Chưa triệu hồi';
     document.getElementById('r1-teamB-pillars').innerHTML = this.renderPillarsHTML(tB);
-    document.getElementById('r1-panel-teamB').classList.toggle('is-defeated', tB.isEliminated);
+    if (panelB) panelB.classList.toggle('is-defeated', tB.isEliminated);
     this.renderTeamRoster(tB, this.r1ActiveHeroB, 'r1-teamB-roster-list', 'r1-teamB-roster-count');
 
     // Cập nhật tên đội thật lên nút phán quyết
@@ -1065,17 +1086,17 @@ const Game = {
 
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'picker-member-btn';
       if (isKing) {
-        btn.innerHTML = `<span style="color: var(--gold-bright); display: flex; align-items: center; gap: 6px;"><img src="assets/icons/crown.svg" class="mini-crown-icon" alt=""> ${m}</span><span style="font-size: 0.78rem; color: var(--gold);">Vua (Miễn đấu)</span>`;
-        btn.style.opacity = '0.5';
+        btn.className = 'picker-member-btn is-king';
+        btn.innerHTML = `<span class="picker-name"><img src="assets/icons/crown.svg" class="mini-crown-icon" alt=""> ${m}</span><span class="picker-meta">Vua (Miễn đấu)</span>`;
         btn.disabled = true;
       } else if (casualty) {
-        btn.innerHTML = `<span style="color: var(--crimson-bright); text-decoration: line-through; display: flex; align-items: center; gap: 6px;"><img src="assets/icons/skull.svg" class="mini-status-icon" alt=""> ${m}</span><span style="font-size: 0.74rem; color: var(--crimson-bright);">${casualty.reason}</span>`;
-        btn.style.opacity = '0.45';
+        btn.className = 'picker-member-btn is-casualty';
+        btn.innerHTML = `<span class="picker-name"><img src="assets/icons/skull.svg" class="mini-status-icon" alt=""> ${m}</span><span class="picker-meta">${casualty.reason}</span>`;
         btn.disabled = true;
       } else {
-        btn.innerHTML = `<span style="display: flex; align-items: center; gap: 6px;"><img src="assets/icons/swords.svg" class="mini-status-icon" alt=""> ${m}</span><span style="font-size: 0.82rem; color: var(--gold-bright);">Chọn ➔</span>`;
+        btn.className = 'picker-member-btn';
+        btn.innerHTML = `<span class="picker-name"><img src="assets/icons/swords.svg" class="mini-status-icon" alt=""> ${m}</span><span class="picker-meta picker-select-cta">Chọn ➔</span>`;
         btn.onclick = () => this.selectManualHero(m);
       }
       list.appendChild(btn);
@@ -1293,9 +1314,10 @@ const Game = {
         if (finalItem.fatal) {
           team.isEliminated = true;
           document.getElementById('roulette-effect').innerHTML = `
-            <span style="color: var(--crimson-bright); font-weight: 900; font-size: 1.2rem; display: flex; align-items: center; justify-content: center; gap: 8px;">
-              <img src="assets/icons/skull.svg" style="width: 24px; height: 24px;" alt=""> ${team.name} ĐÃ BỊ LOẠI!
-            </span>
+            <div class="punish-fatal-banner">
+              <img src="assets/icons/skull.svg" class="punish-skull-icon" alt="">
+              <span>${team.name} ĐÃ BỊ LOẠI!</span>
+            </div>
           `;
         } else if (finalItem.key === 'health' || finalItem.key === 'food') {
           const ratio = finalItem.key === 'health' ? 0.5 : 0.3;
@@ -1310,10 +1332,10 @@ const Game = {
           victims.forEach(v => team.casualties.push({ name: v, reason: reasonTag }));
 
           document.getElementById('roulette-effect').innerHTML = `
-            <div style="color: var(--crimson-bright); font-weight: 800; font-size: 1.1rem; margin-bottom: 6px;">${label} QUÂN SỐ!</div>
-            <div style="color: var(--text-secondary); font-size: 0.94rem;">
+            <div class="punish-casualty-title">${label} QUÂN SỐ!</div>
+            <div class="punish-casualty-desc">
               ${victims.length > 0
-                ? `Đã loại <strong>${victims.length}</strong> thành viên:<br><span style="color: var(--crimson-bright); font-weight: 800;">${victims.join(', ')}</span>`
+                ? `Đã loại <strong>${victims.length}</strong> thành viên:<br><span class="punish-victims-list">${victims.join(', ')}</span>`
                 : 'Không còn dân cư đủ điều kiện bị loại.'}
             </div>
           `;
@@ -1353,6 +1375,16 @@ const Game = {
 
   updateRound2TeamDisplays() {
     if (!this.r2TeamA || !this.r2TeamB) return;
+
+    const metaA = this.factionMeta[this.r2TeamA.id] || { crest: 'assets/icons/crest-dragon.svg', element: 'Vương Quốc' };
+    const metaB = this.factionMeta[this.r2TeamB.id] || { crest: 'assets/icons/crest-thunder.svg', element: 'Vương Quốc' };
+
+    this.applyFactionTheme(document.getElementById('r2-panel-teamA'), this.r2TeamA.id);
+    this.applyFactionTheme(document.getElementById('r2-panel-teamB'), this.r2TeamB.id);
+    const crestA = document.getElementById('r2-teamA-crest');
+    if (crestA) { crestA.src = metaA.crest; crestA.alt = metaA.element; }
+    const crestB = document.getElementById('r2-teamB-crest');
+    if (crestB) { crestB.src = metaB.crest; crestB.alt = metaB.element; }
 
     document.getElementById('r2-teamA-name').textContent = this.r2TeamA.name;
     document.getElementById('r2-teamA-king').innerHTML = `<img src="assets/icons/crown.svg" class="mini-crown-icon" alt=""> Vua: ${this.r2TeamA.king || '...'}`;
@@ -1399,7 +1431,7 @@ const Game = {
     expBox.style.display = 'none';
     expBox.innerHTML = '';
 
-    const tfGrid = document.querySelector('#screen-round2 .tf-options-grid');
+    const tfGrid = document.querySelector('#screen-3 .tf-options-grid');
     const stmtList = document.getElementById('r2-statements-list');
 
     if (Array.isArray(q.statements) && q.statements.length > 0 && stmtList) {
@@ -1693,10 +1725,22 @@ const Game = {
     if (optList) {
       if (Array.isArray(q.options) && q.options.length > 0) {
         optList.innerHTML = '';
-        q.options.forEach(optText => {
+        q.options.forEach((optText, idx) => {
           const item = document.createElement('div');
           item.className = 'r3-option-item';
-          item.textContent = optText;
+          item.dataset.raw = optText;
+
+          const match = optText.match(/^([A-D])\.\s*(.*)$/i);
+          const badge = document.createElement('span');
+          badge.className = 'r3-opt-badge';
+          badge.textContent = match ? match[1].toUpperCase() : String.fromCharCode(65 + idx);
+
+          const text = document.createElement('span');
+          text.className = 'r3-opt-text';
+          text.textContent = match ? match[2] : optText;
+
+          item.appendChild(badge);
+          item.appendChild(text);
           optList.appendChild(item);
         });
         optList.style.display = 'grid';
@@ -1729,6 +1773,24 @@ const Game = {
       btnAns.innerHTML = isHidden
         ? '<img src="assets/icons/eye.svg" class="mini-game-icon" alt=""> Ẩn Đáp Án'
         : '<img src="assets/icons/eye.svg" class="mini-game-icon" alt=""> Mở Đáp Án';
+    }
+
+    const q = this.data.heroRound[this.r3QuestionIndex];
+    const items = document.querySelectorAll('#r3-options-list .r3-option-item');
+    if (items.length && q) {
+      const ansRaw = (q.answer || '').trim();
+      const ansLetterMatch = ansRaw.match(/^([A-D])\./i);
+      const ansLetter = ansLetterMatch ? ansLetterMatch[1].toUpperCase() : null;
+
+      items.forEach(item => {
+        item.classList.remove('is-correct', 'is-dimmed');
+        if (!isHidden) return;
+        const raw = (item.dataset.raw || '').trim();
+        const itemLetterMatch = raw.match(/^([A-D])\./i);
+        const itemLetter = itemLetterMatch ? itemLetterMatch[1].toUpperCase() : null;
+        const isMatch = raw === ansRaw || (ansLetter && itemLetter && ansLetter === itemLetter);
+        item.classList.add(isMatch ? 'is-correct' : 'is-dimmed');
+      });
     }
   },
 
@@ -1800,6 +1862,28 @@ const Game = {
     }
 
     this.resetTimer(300, true);
+  },
+
+  openImageZoom(imgSrc, altText = 'Phóng to hình ảnh') {
+    const modal = document.getElementById('modal-image-zoom');
+    const target = document.getElementById('zoom-image-target');
+    if (!imgSrc || !modal || !target) return;
+    target.src = imgSrc;
+    target.alt = altText;
+    modal.classList.add('active');
+  },
+
+  openBossImageZoom() {
+    this.openImageZoom(this.data?.bossRound?.image, 'Phóng to câu hỏi tự luận');
+  },
+
+  openDiagramZoom() {
+    this.openImageZoom('assets/images/TITLE.jfif', 'Sơ đồ Bài 12: Tạo biểu mẫu (HTML)');
+  },
+
+  closeBossImageZoom() {
+    const modal = document.getElementById('modal-image-zoom');
+    if (modal) modal.classList.remove('active');
   },
 
   // ================= HỆ THỐNG CINEMATIC VIDEO & CUTSCENES =================
@@ -2088,6 +2172,10 @@ const Game = {
     this.closeSettingsPopover();
     if (document.getElementById('modal-confirm')?.classList.contains('active')) {
       UI.resolveConfirm(false);
+      return true;
+    }
+    if (document.getElementById('modal-image-zoom')?.classList.contains('active')) {
+      this.closeBossImageZoom();
       return true;
     }
     if (document.getElementById('modal-cinematic')?.classList.contains('active')) {
